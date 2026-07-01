@@ -9,15 +9,17 @@ export default function FeatureCards() {
           <article
             key={card.title}
             id={card.title === 'Image Gallery' ? 'gallery' : undefined}
-            className="group relative overflow-hidden rounded-2xl min-h-[400px] flex flex-col justify-end border border-white/10 shadow-xl"
+            className="group relative rounded-2xl min-h-[400px] flex flex-col justify-end border border-white/10 shadow-xl"
           >
-            <img
-              src={card.image}
-              alt={card.title}
-              className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 z-[1] bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
+            <div className="absolute inset-0 overflow-hidden rounded-2xl">
+              <img
+                src={card.image}
+                alt={card.title}
+                className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 z-[1] bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
+            </div>
 
             <div className="relative z-10 glass-feature-panel p-6 md:p-8 space-y-3 m-3 mt-auto rounded-xl">
               <h3 className="text-2xl font-bold text-white">{card.title}</h3>
